@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075e54">
+  <title>WhatsApp Web — Rebuilt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <header class="side-header">
+        <div class="brand-mark" aria-label="WhatsApp">◉</div>
+        <div class="header-actions">
+          <button class="icon-btn" id="newChatBtn" title="New chat" aria-label="New chat">＋</button>
+          <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☾</button>
+          <button class="icon-btn" id="menuBtn" title="Menu" aria-label="Menu">⋮</button>
+        </div>
+      </header>
+
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Search or start a new chat" autocomplete="off">
+      </div>
+      <nav class="filters" aria-label="Chat filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="unread">Unread</button>
+        <button class="filter" data-filter="favorites">Favorites</button>
+        <button class="filter" data-filter="groups">Groups</button>
+      </nav>
+      <section class="chat-list" id="chatList" aria-label="Chats"></section>
+      <footer class="sidebar-footer">
+        <span class="lock">▣</span>
+        <span>Messages are stored on this device in this demo.</span>
+      </footer>
+    </aside>
+
+    <section class="conversation" id="conversation">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-art">◉</div>
+        <h1>WhatsApp Web</h1>
+        <p>Send and receive messages without keeping your phone online.</p>
+        <div class="encrypted-note">▣ &nbsp; End-to-end encryption is not implemented in this demo.</div>
+      </div>
+
+      <div class="chat-view hidden" id="chatView">
+        <header class="chat-header">
+          <button class="back-btn" id="backBtn" aria-label="Back to chats">‹</button>
+          <div class="avatar" id="activeAvatar"></div>
+          <div class="chat-person">
+            <strong id="activeName"></strong>
+            <small id="activeStatus">online</small>
+          </div>
+          <div class="chat-tools">
+            <button class="icon-btn" id="callBtn" title="Voice call (demo)">☎</button>
+            <button class="icon-btn" id="videoBtn" title="Video call (demo)">▣</button>
+            <button class="icon-btn" id="chatMenuBtn" title="More options">⋮</button>
+          </div>
+        </header>
+        <div class="messages" id="messages"></div>
+        <form class="composer" id="messageForm">
+          <button type="button" class="icon-btn attach-btn" id="attachBtn" title="Attach a file">＋</button>
+          <input type="file" id="fileInput" hidden accept="image/*,video/*,.pdf,.doc,.docx">
+          <input id="messageInput" type="text" placeholder="Type a message" autocomplete="off" maxlength="2000">
+          <button type="button" class="icon-btn emoji-btn" id="emojiBtn" title="Add an emoji">☺</button>
+          <button class="send-btn" type="submit" aria-label="Send message">➤</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="newChatDialog">
+    <form method="dialog" class="dialog-card" id="newChatForm">
+      <div class="dialog-heading"><h2>Start a new chat</h2><button class="icon-btn close-dialog" value="cancel">×</button></div>
+      <label for="contactName">Contact name</label>
+      <input id="contactName" required maxlength="35" placeholder="e.g. Alex">
+      <label for="contactMessage">First message (optional)</label>
+      <input id="contactMessage" maxlength="500" placeholder="Say hello...">
+      <button class="primary-btn" id="createChatBtn" value="default">Create chat</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
